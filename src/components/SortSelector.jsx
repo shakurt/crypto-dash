@@ -1,7 +1,7 @@
 const SortSelector = ({ sortBy, onSortChange }) => {
   return (
     <div className="controls">
-      <label htmlFor="sort">Sort By: </label>
+      <label htmlFor="sort">Sort by</label>
       <select
         name="sort"
         id="sort"

@@ -46,27 +46,58 @@ const HomePage = ({
     });
 
   return (
-    <div>
-      <h1>🚀 Crypto Dash</h1>
-      {/* {loading ? <p>Loading...</p> : null} */}
-      {loading && <Spinner color="white" />}
-      {error && <div className="error">{error}</div>}
+    <div className="page-shell">
+      <section className="hero">
+        <div>
+          <span className="eyebrow">Live cryptocurrency market</span>
+          <h1>Track the market.<br />Spot the movement.</h1>
+          <p>
+            Explore real-time prices, market caps, and 24-hour performance for
+            the world&apos;s leading cryptocurrencies.
+          </p>
+        </div>
+        <div className="hero-orbit" aria-hidden="true">
+          <span className="orbit-ring" />
+          <span className="orbit-core">₿</span>
+        </div>
+      </section>
 
-      <div className="top-controls">
-        <FilterInput filter={filter} onFilterChange={setFilter} />
-        <LimitSelector limit={limit} onLimitChange={setLimit} />
-        <SortSelector sortBy={sortBy} onSortChange={setSortBy} />
-      </div>
+      <section className="market-section" aria-labelledby="market-title">
+        <div className="section-heading">
+          <div>
+            <span className="section-kicker">Market overview</span>
+            <h2 id="market-title">Top cryptocurrencies</h2>
+          </div>
+          {!loading && !error && <span className="live-indicator"><i /> Live data</span>}
+        </div>
 
-      {!loading && !error && (
-        <main className="grid">
-          {filterCoins.length > 0 ? (
-            filterCoins.map((coin) => <CoinCard coin={coin} key={coin.id} />)
-          ) : (
-            <p>No matching coins</p>
-          )}
-        </main>
-      )}
+        <div className="top-controls">
+          <FilterInput filter={filter} onFilterChange={setFilter} />
+          <LimitSelector limit={limit} onLimitChange={setLimit} />
+          <SortSelector sortBy={sortBy} onSortChange={setSortBy} />
+        </div>
+
+        {loading && <Spinner />}
+        {error && (
+          <div className="status-card error" role="alert">
+            <strong>Market data is unavailable</strong>
+            <span>{error}. Please try again in a moment.</span>
+          </div>
+        )}
+
+        {!loading && !error && (
+          <div className="grid">
+            {filterCoins.length > 0 ? (
+              filterCoins.map((coin) => <CoinCard coin={coin} key={coin.id} />)
+            ) : (
+              <div className="status-card empty-state">
+                <strong>No matching coins</strong>
+                <span>Try a different name or symbol.</span>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

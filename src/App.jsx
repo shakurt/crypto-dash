@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 import Header from "./components/Header";
 import HomePage from "./pages/home";
-import AboutPage from "./pages/about";
 import NotFoundPage from "./pages/not-found";
 import CoinDetailsPage from "./pages/coin-details";
 
@@ -16,25 +15,11 @@ const App = () => {
   const [filter, setFilter] = useState("");
   const [sortBy, setSortBy] = useState("market_cap_desc");
 
-  // useEffect(() => {
-  //   fetch(API_URL)
-  //     .then((res) => {
-  //       if (!res.ok) throw new Error("Failed to fetch data");
-  //       return res.json();
-  //     })
-  //     .then((data) => {
-  //       console.log(data);
-  //       setCoins(data);
-  //       setLoading(false);
-  //     })
-  //     .catch((err) => {
-  //       setError(err.message);
-  //       setLoading(false);
-  //     });
-  // }, []);
-
   useEffect(() => {
     const fetchCoins = async () => {
+      setLoading(true);
+      setError(null);
+
       try {
         const res = await fetch(
           `${API_URL}&order=market_cap_desc&per_page=${limit}&page=1&sparkline=false`
@@ -72,7 +57,6 @@ const App = () => {
             />
           }
         />
-        <Route path="/about" element={<AboutPage />} />
         <Route path="/coin/:id" element={<CoinDetailsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

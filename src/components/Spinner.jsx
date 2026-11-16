@@ -1,19 +1,15 @@
 import { BarLoader } from "react-spinners";
 
-const override = {
-  display: "block",
-  margin: "0 auto 50px auto",
-};
-
-const Spinner = ({ color = "blue", size = "150" }) => {
+const Spinner = ({ color = "#7c8cff" }) => {
   return (
-    <div>
+    <div className="spinner-wrap" role="status" aria-live="polite">
       <BarLoader
         color={color}
-        size={size}
-        cssOverride={override}
+        width={180}
+        cssOverride={{ borderRadius: "999px" }}
         aria-label="Loading..."
       />
+      <span>Loading market data...</span>
     </div>
   );
 };
