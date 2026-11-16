@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { formatCurrency, formatNumber } from "../../utils/coins";
 
 const CoinCard = ({ coin }) => {
   const change = coin.price_change_percentage_24h ?? 0;
@@ -16,8 +17,8 @@ const CoinCard = ({ coin }) => {
             {change >= 0 ? "+" : ""}{change.toFixed(2)}%
           </span>
         </div>
-        <div className="coin-price"><span>Current price</span><strong>${coin.current_price.toLocaleString()}</strong></div>
-        <div className="market-cap"><span>Market cap</span><span>${coin.market_cap.toLocaleString()}</span></div>
+        <div className="coin-price"><span>Current price</span><strong>{formatCurrency(coin.current_price)}</strong></div>
+        <div className="market-cap"><span>Market cap</span><span>${formatNumber(coin.market_cap)}</span></div>
         <span className="view-details">View details <span aria-hidden="true">→</span></span>
       </article>
     </Link>

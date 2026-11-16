@@ -1,17 +1,17 @@
 import { BarLoader } from "react-spinners";
 
-const Spinner = ({ color = "#7c8cff" }) => {
+const LoadingIndicator = ({ label = "Loading market data..." }) => {
   return (
     <div className="spinner-wrap" role="status" aria-live="polite">
       <BarLoader
-        color={color}
+        color="#7c8cff"
         width={180}
         cssOverride={{ borderRadius: "999px" }}
         aria-label="Loading..."
       />
-      <span>Loading market data...</span>
+      <span>{label}</span>
     </div>
   );
 };
 
-export default Spinner;
+export default LoadingIndicator;
