@@ -88,17 +88,26 @@ select:focus-visible {
   box-shadow: 0 8px 24px rgba(94, 110, 238, 0.3);
 }
 
-.brand-copy {
+.brand-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .brand-author {
+  margin-left: 43px;
   color: #a8b0bf;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0;
+}
+
+.brand-author a:hover {
+  color: #fff;
+}
+
+.brand-author-link{
+  text-decoration: underline;
 }
 
 .top-nav {
@@ -706,7 +715,8 @@ select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .brand-copy { display: none; }
+  .brand > span:last-child,
+  .brand-author { display: none; }
   .github-link { padding: 0 11px; }
   .coin-details-info { grid-template-columns: 1fr; }
   .detail-identity { gap: 14px; }

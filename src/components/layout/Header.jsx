@@ -3,13 +3,26 @@ import { Link } from "react-router";
 const Header = () => {
   return (
     <header className="site-header">
-      <Link to="/" className="brand" aria-label="Crypto Dash home">
-        <span className="brand-mark" aria-hidden="true">C</span>
-        <span className="brand-copy">
+      <div className="brand-group">
+        <Link to="/" className="brand" aria-label="Crypto Dash home">
+          <span className="brand-mark" aria-hidden="true">
+            C
+          </span>
           <span>Crypto Dash</span>
-          <span className="brand-author">by ThePrimeShak</span>
+        </Link>
+        <span className="brand-author">
+          by{" "}
+          <a
+            href="https://www.linkedin.com/in/theprimeshak"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ThePrimeShak on LinkedIn (opens in a new tab)"
+            className="brand-author-link"
+          >
+            ThePrimeShak
+          </a>
         </span>
-      </Link>
+      </div>
 
       <nav className="top-nav" aria-label="Primary navigation">
         <Link to="/">Dashboard</Link>
