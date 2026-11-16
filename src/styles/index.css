@@ -88,6 +88,19 @@ select:focus-visible {
   box-shadow: 0 8px 24px rgba(94, 110, 238, 0.3);
 }
 
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-author {
+  color: #a8b0bf;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
 .top-nav {
   display: flex;
   align-items: center;
@@ -693,7 +706,7 @@ select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .brand > span:last-child { display: none; }
+  .brand-copy { display: none; }
   .github-link { padding: 0 11px; }
   .coin-details-info { grid-template-columns: 1fr; }
   .detail-identity { gap: 14px; }
